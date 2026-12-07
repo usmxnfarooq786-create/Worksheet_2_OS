@@ -1,7 +1,13 @@
 OBJECTS = source/loader.o \
           source/kmain.o \
           source/io.o \
-          drivers/frame_buffer.o
+          drivers/frame_buffer.o \
+          drivers/hardware_interrupt_enabler.o \
+          drivers/interrupt_asm.o \
+          drivers/interrupt_handlers.o \
+          drivers/interrupts.o \
+          drivers/keyboard.o \
+          drivers/pic.o
 
 CC = gcc
 CFLAGS = -I. -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector \
@@ -32,7 +38,7 @@ run: os.iso
 	qemu-system-i386 -nographic -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
 run-curses: os.iso
-	qemu-system-i386 -display curses -monitor telnet::45454,server,nowait -serial mon:stdio -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
+	qemu-system-i386 -display curses -monitor telnet::45454,server,nowait -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
 %.o: %.c
 	$(CC) $(CFLAGS) $< -o $@
