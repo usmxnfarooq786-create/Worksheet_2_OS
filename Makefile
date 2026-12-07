@@ -1,8 +1,14 @@
-OBJECTS = source/loader.o
+OBJECTS = source/loader.o \
+          source/kmain.o \
+          source/io.o \
+          drivers/frame_buffer.o
 
+CC = gcc
+CFLAGS = -I. -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector \
+         -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
+LDFLAGS = -T ./source/link.ld -melf_i386
 AS = nasm
 ASFLAGS = -f elf
-LDFLAGS = -T ./source/link.ld -melf_i386
 
 all: kernel.elf
 
@@ -25,10 +31,19 @@ os.iso: kernel.elf
 run: os.iso
 	qemu-system-i386 -nographic -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
+run-curses: os.iso
+	qemu-system-i386 -display curses -monitor telnet::45454,server,nowait -serial mon:stdio -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
+
+%.o: %.c
+	$(CC) $(CFLAGS) $< -o $@
+
+%.o: %.s
+	$(AS) $(ASFLAGS) $< -o $@
+
 %.o: %.asm
 	$(AS) $(ASFLAGS) $< -o $@
 
 clean:
-	rm -rf source/*.o kernel.elf os.iso iso/boot/kernel.elf logQ.txt
+	rm -rf source/*.o drivers/*.o kernel.elf os.iso iso/boot/kernel.elf logQ.txt
 
-.PHONY: all run clean
+.PHONY: all run run-curses clean
