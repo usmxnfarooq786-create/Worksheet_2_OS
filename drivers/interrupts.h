@@ -40,6 +40,8 @@ struct stack_state {
 void interrupt_handler(struct cpu_state cpu, u32int interrupt, struct stack_state stack);
 
 void interrupts_install_idt();
+char getc(void);
+u32int readline(char *buffer, u32int size);
 
 // Wrappers around ASM.
 void load_idt(u32int idt_address);

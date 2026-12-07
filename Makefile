@@ -1,6 +1,7 @@
 OBJECTS = source/loader.o \
           source/kmain.o \
           source/io.o \
+          source/terminal.o \
           drivers/frame_buffer.o \
           drivers/hardware_interrupt_enabler.o \
           drivers/interrupt_asm.o \
